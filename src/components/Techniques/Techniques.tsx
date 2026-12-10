@@ -4,6 +4,7 @@ import { AccentTechnique } from "./AccentTechnique/AccentTechnique";
 import { HierarchyTechnique } from "./HierarchyTechnique/HierarchyTechnique";
 import { InversionTechnique } from "./InversionTechnique/InversionTechnique";
 import { ColorTechnique } from "./ColorTechnique/ColorTechnique";
+import { LiveTechnique } from "./LiveTechnique/LiveTechnique";
 import styles from "./Techniques.module.scss";
 
 export function Techniques() {
@@ -22,6 +23,7 @@ export function Techniques() {
         <HierarchyTechnique />
         <InversionTechnique />
         <ColorTechnique />
+        <LiveTechnique />
       </div>
     </section>
   );

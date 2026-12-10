@@ -50,3 +50,16 @@
   line-height: 1.6;
   color: var(--color-text-secondary);
 }
+
+// "Было" / "Стало" above an example
+@mixin comparison-label {
+  font-size: 16px;
+
+  &[data-kind="before"] {
+    color: var(--color-red-600);
+  }
+
+  &[data-kind="after"] {
+    color: var(--color-blue-600);
+  }
+}

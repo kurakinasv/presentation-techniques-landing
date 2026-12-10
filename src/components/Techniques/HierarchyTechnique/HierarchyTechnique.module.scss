@@ -52,15 +52,7 @@
 }
 
 .label {
-  font-size: 16px;
-
-  &[data-kind="before"] {
-    color: var(--color-red-600);
-  }
-
-  &[data-kind="after"] {
-    color: var(--color-blue-600);
-  }
+  @include comparison-label;
 }
 
 .card {

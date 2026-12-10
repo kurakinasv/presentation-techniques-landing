@@ -1,0 +1,49 @@
+@use "../../../styles/mixins" as *;
+
+.live {
+  @include pinned(2);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.stage {
+  @include pinned-stage;
+  align-items: stretch;
+}
+
+// Full height with the photo's own proportions, so the portrait is not cropped on wide screens.
+// On narrow ones max-width kicks in and the sides are cut, keeping the face
+.photo {
+  flex: none;
+  height: 100%;
+  width: auto;
+  max-width: 50%;
+  object-fit: cover;
+  object-position: 70% 40%;
+}
+
+.text {
+  flex: 1 1 auto;
+  padding: 48px clamp(24px, 6vw, 96px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.title {
+  @include technique-title;
+}
+
+.question {
+  @include heading(500);
+  max-width: 520px;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.18;
+}
+
+.description {
+  @include technique-description;
+  max-width: 480px;
+  color: var(--color-on-ink-secondary);
+}

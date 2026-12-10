@@ -1,0 +1,121 @@
+@use "../../../styles/mixins" as *;
+
+.overload {
+  @include pinned(2);
+}
+
+.stage {
+  @include pinned-stage;
+}
+
+.layout {
+  @include container;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px 64px;
+}
+
+.text {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  @include technique-title;
+}
+
+.description {
+  @include technique-description;
+}
+
+.examples {
+  flex: 3 1 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  @include comparison-label;
+}
+
+.slide {
+  @include slide;
+}
+
+.wordy {
+  padding: 36px 40px;
+}
+
+.slideTitle {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.paragraph {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-on-ink-secondary);
+}
+
+.concise {
+  padding: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 48px;
+}
+
+.main {
+  flex: 2 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.figure {
+  @include heading(700);
+  font-size: clamp(56px, 7vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-blue-300);
+}
+
+.figureCaption {
+  font-size: 20px;
+}
+
+.facts {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.factValue {
+  @include heading;
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.factCaption {
+  font-size: 18px;
+  color: var(--color-on-ink-muted);
+}
