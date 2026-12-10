@@ -1,0 +1,43 @@
+@use "../../styles/mixins" as *;
+
+.intro {
+  @include full-screen;
+  // Extra bottom space offsets the pill above the title, so the text sits in the optical center
+  padding-block: 72px 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+// Shrinks to the title width, so the lead wraps under the title
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.title {
+  @include heading;
+  font-size: clamp(64px, 9vw, 120px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.lead {
+  // Takes the title width instead of widening the block
+  width: 0;
+  min-width: 100%;
+  font-size: 24px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-text-secondary);
+}

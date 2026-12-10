@@ -1,0 +1,142 @@
+@use "../../styles/mixins" as *;
+
+$pill-size: 200px;
+$min-offset: 64px;
+
+.choice {
+  @include full-screen;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-ink);
+  color: var(--color-paper);
+
+  // Grows as much as the light part under the pills, so the content stays centered
+  &::before {
+    content: "";
+    flex: 1 0 $min-offset;
+  }
+}
+
+.intro {
+  @include container;
+  text-align: center;
+}
+
+.title {
+  @include heading;
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: 1.1;
+}
+
+.hint {
+  margin-top: 12px;
+  font-size: 22px;
+  color: var(--color-on-ink-muted);
+}
+
+.band {
+  flex: 1 0 auto;
+  margin-top: 80px;
+  padding-bottom: $min-offset;
+  background: linear-gradient(
+    var(--color-ink) 0 ($pill-size * 0.5),
+    var(--color-paper) ($pill-size * 0.5) 100%
+  );
+}
+
+.options {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0 100px;
+}
+
+.option {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-ink);
+
+  > svg {
+    transition: transform 0.25s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &:hover {
+    color: var(--color-ink);
+  }
+
+  &:hover > svg,
+  &:focus-visible > svg {
+    transform: scale(1.1);
+  }
+}
+
+.optionTitle {
+  @include heading;
+  margin-top: 16px;
+  font-size: 28px;
+  line-height: 1.25;
+
+  &[data-tone="blue"] {
+    color: var(--color-blue-600);
+  }
+
+  &[data-tone="red"] {
+    color: var(--color-red-600);
+  }
+}
+
+.optionDescription {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+// Lines up with the option titles below the pills
+.or {
+  width: 72px;
+  margin-top: $pill-size + 16px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+// Registered so the hole radius can be animated
+@property --portal-hole {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+// Full-screen circle of the pill colour, see ChoiceOption. Catches clicks while the transition runs
+.portal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  // The hole opens from the circle center and leaves only its outline
+  mask: radial-gradient(
+    circle at var(--portal-x) var(--portal-y),
+    transparent var(--portal-hole),
+    #000 calc(var(--portal-hole) + 1px)
+  );
+
+  &[data-tone="blue"] {
+    background: var(--color-blue-500);
+  }
+
+  &[data-tone="red"] {
+    background: var(--color-red-500);
+  }
+}

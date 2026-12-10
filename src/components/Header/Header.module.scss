@@ -1,0 +1,44 @@
+@use "../../styles/mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.inner {
+  @include container;
+  min-height: var(--header-height);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.link {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s;
+
+  &[data-visible="false"] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

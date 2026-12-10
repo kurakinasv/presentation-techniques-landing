@@ -1,0 +1,88 @@
+@use "../../../styles/mixins" as *;
+
+// The extra height is the scroll distance of the animation while the stage stays pinned
+.accent {
+  height: 300svh;
+
+  &[data-static] {
+    height: auto;
+  }
+}
+
+.stage {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.layout {
+  @include container;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px 64px;
+}
+
+.text {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  @include heading;
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+.description {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.slide {
+  flex: 2 1 560px;
+  aspect-ratio: 16 / 9;
+  padding: 36px 40px;
+  border-radius: var(--radius-slide);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  display: flex;
+  flex-direction: column;
+  // The figure scales with the slide, not the window, like on a real slide
+  container-type: inline-size;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  color: var(--color-on-ink-muted);
+}
+
+.focus {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.figure {
+  @include heading(700);
+  font-size: clamp(64px, 20cqi, 136px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-blue-300);
+}
+
+.caption {
+  font-size: 22px;
+}

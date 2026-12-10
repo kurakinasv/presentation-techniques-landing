@@ -1,0 +1,82 @@
+@use "../../styles/mixins" as *;
+
+.hero {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.inner {
+  @include container;
+  @include full-screen;
+  padding-block: 40px;
+  display: grid;
+  // The lower row is taller: the arrow at the bottom makes a centered headline look low
+  grid-template-rows: 2fr auto 3fr;
+  row-gap: 56px;
+}
+
+.headline {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+.title {
+  @include heading;
+  font-size: clamp(48px, 8vw, 100px);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.lead {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--color-on-ink-secondary);
+}
+
+.scrollCue {
+  grid-row: 3;
+  align-self: end;
+  justify-self: center;
+  width: 64px;
+  height: 64px;
+  border: 1.5px solid var(--color-on-ink-line);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-paper);
+
+  &:hover {
+    border-color: var(--color-paper);
+    color: var(--color-paper);
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: nudge 1.8s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

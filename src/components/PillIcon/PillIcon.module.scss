@@ -1,0 +1,36 @@
+.blue {
+  --pill-body: var(--color-blue-500);
+  --pill-cap: var(--color-blue-400);
+  --pill-seam: var(--color-blue-700);
+}
+
+.red {
+  --pill-body: var(--color-red-500);
+  --pill-cap: var(--color-red-400);
+  --pill-seam: var(--color-red-700);
+}
+
+.blue,
+.red {
+  flex: none;
+}
+
+.body {
+  fill: var(--pill-body);
+}
+
+.cap {
+  fill: var(--pill-cap);
+}
+
+.seam {
+  fill: var(--pill-seam);
+}
+
+.highlight {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.55;
+  stroke-width: 7;
+  stroke-linecap: round;
+}

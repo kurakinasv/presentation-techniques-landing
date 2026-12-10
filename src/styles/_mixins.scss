@@ -1,0 +1,15 @@
+@mixin container {
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+// The sticky header takes the rest of the screen
+@mixin full-screen {
+  min-height: calc(100svh - var(--header-height));
+}
+
+@mixin heading($weight: 600) {
+  font-family: var(--font-heading);
+  font-weight: $weight;
+}
