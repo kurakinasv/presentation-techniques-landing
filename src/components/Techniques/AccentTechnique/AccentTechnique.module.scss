@@ -1,21 +1,11 @@
 @use "../../../styles/mixins" as *;
 
-// The extra height is the scroll distance of the animation while the stage stays pinned
 .accent {
-  height: 300svh;
-
-  &[data-static] {
-    height: auto;
-  }
+  @include pinned(3);
 }
 
 .stage {
-  position: sticky;
-  top: var(--header-height);
-  height: calc(100svh - var(--header-height));
-  overflow: hidden;
-  display: flex;
-  align-items: center;
+  @include pinned-stage;
 }
 
 .layout {
@@ -35,24 +25,18 @@
 }
 
 .title {
-  @include heading;
-  font-size: 34px;
-  line-height: 1.25;
+  @include technique-title;
 }
 
 .description {
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
+  @include technique-description;
 }
 
 .slide {
+  @include slide;
   flex: 2 1 560px;
   aspect-ratio: 16 / 9;
   padding: 36px 40px;
-  border-radius: var(--radius-slide);
-  background: var(--color-ink);
-  color: var(--color-paper);
   display: flex;
   flex-direction: column;
   // The figure scales with the slide, not the window, like on a real slide

@@ -1,0 +1,128 @@
+@use "../../../styles/mixins" as *;
+
+$axis-width: 48px;
+
+.color {
+  @include pinned(2);
+}
+
+.stage {
+  @include pinned-stage;
+}
+
+.layout {
+  @include container;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px 64px;
+}
+
+// --grow goes from 0 (empty chart) to 1 (full bars) on scroll
+.slide {
+  @include slide;
+  --grow: 1;
+  flex: 3 1 560px;
+  padding: 40px 48px 36px;
+}
+
+.chartTitle {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.plot {
+  position: relative;
+  height: 260px;
+  margin-top: 36px;
+}
+
+.gridLine {
+  position: absolute;
+  left: $axis-width;
+  right: 0;
+  height: 1px;
+  background: var(--color-ink-line);
+
+  &[data-base] {
+    background: var(--color-on-ink-line);
+  }
+}
+
+// Centered on its grid line
+.tick {
+  position: absolute;
+  left: 0;
+  transform: translateY(50%);
+  font-size: 15px;
+  color: var(--color-on-ink-muted);
+}
+
+.bars {
+  position: absolute;
+  inset: 0 0 0 $axis-width;
+  display: flex;
+  justify-content: space-around;
+}
+
+.column {
+  width: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.value {
+  font-size: 20px;
+  font-weight: 600;
+  // Equal digit widths keep the number from jittering while it counts up
+  font-variant-numeric: tabular-nums;
+}
+
+// --height is the bar's share of the plot, see toPercent
+.bar {
+  width: 100%;
+  height: calc(var(--height) * var(--grow));
+  border-radius: 4px 4px 0 0;
+
+  &[data-tone="red"] {
+    background: var(--color-red-500);
+  }
+
+  &[data-tone="blue"] {
+    background: var(--color-blue-500);
+  }
+}
+
+.legend {
+  margin-top: 16px;
+  padding-left: $axis-width;
+  display: flex;
+  justify-content: space-around;
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--color-on-ink-secondary);
+
+  span {
+    width: 160px;
+  }
+}
+
+.text {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  @include technique-title;
+}
+
+.description {
+  @include technique-description;
+}

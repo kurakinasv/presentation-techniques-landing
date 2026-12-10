@@ -9,7 +9,44 @@
   min-height: calc(100svh - var(--header-height));
 }
 
+// A tall block whose stage stays pinned under the header while the page scrolls by.
+// The extra height is the scroll distance of the animation, see usePinnedScroll
+@mixin pinned($screens) {
+  height: $screens * 100svh;
+
+  &[data-static] {
+    height: auto;
+  }
+}
+
+@mixin pinned-stage {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
 @mixin heading($weight: 600) {
   font-family: var(--font-heading);
   font-weight: $weight;
+}
+
+@mixin slide {
+  border-radius: var(--radius-slide);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@mixin technique-title {
+  @include heading;
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+@mixin technique-description {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
 }
