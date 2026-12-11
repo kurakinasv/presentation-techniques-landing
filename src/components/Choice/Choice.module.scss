@@ -62,7 +62,7 @@ $min-offset: 64px;
   text-decoration: none;
   color: var(--color-ink);
 
-  > svg {
+  > img {
     transition: transform 0.25s ease;
 
     @media (prefers-reduced-motion: reduce) {
@@ -74,8 +74,8 @@ $min-offset: 64px;
     color: var(--color-ink);
   }
 
-  &:hover > svg,
-  &:focus-visible > svg {
+  &:hover > img,
+  &:focus-visible > img {
     transform: scale(1.1);
   }
 }

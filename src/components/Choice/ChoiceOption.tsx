@@ -45,7 +45,7 @@ async function enterPortal(pill: Element, section: HTMLElement, tone: Tone, targ
 
 export function ChoiceOption({ tone, target, title, description }: Props) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    const pill = event.currentTarget.querySelector("svg");
+    const pill = event.currentTarget.querySelector("img");
     const section = document.getElementById(target);
     // Without the section or with reduced motion the link works as a plain anchor
     if (!pill || !section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -56,7 +56,7 @@ export function ChoiceOption({ tone, target, title, description }: Props) {
 
   return (
     <a className={styles.option} href={href(target)} onClick={handleClick}>
-      <PillIcon tone={tone} size={200} seam highlight />
+      <PillIcon tone={tone} size={200} />
       <span className={styles.optionTitle} data-tone={tone}>
         {title}
       </span>
