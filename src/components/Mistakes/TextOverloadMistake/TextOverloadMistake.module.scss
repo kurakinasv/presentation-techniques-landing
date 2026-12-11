@@ -69,6 +69,32 @@
   color: var(--color-on-ink-secondary);
 }
 
+// Highlighted just enough to notice, stronger once its figure is shown
+.metric {
+  padding: 0 3px;
+  border: none;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-blue-300) 18%, transparent);
+  color: var(--color-paper);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-blue-300) 32%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-blue-300);
+    outline-offset: 1px;
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--color-blue-300);
+    color: var(--color-ink);
+  }
+}
+
 .concise {
   padding: 40px;
   display: flex;
