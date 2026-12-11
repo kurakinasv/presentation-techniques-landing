@@ -52,6 +52,12 @@ function FlipCard({ card, flipped, isStatic }: CardProps) {
     ease: "easeOut",
     delay: HALF_FLIP,
   } as const;
+  // Edge-on under perspective a face still shows as a thin line, so it hides once turned away
+  const turnAway = (angle: number) => ({
+    rotateY: angle,
+    transitionEnd: { visibility: "hidden" as const },
+  });
+  const turnIn = { rotateY: 0, visibility: "visible" as const };
 
   return (
     <div className={styles.card}>
@@ -59,7 +65,7 @@ function FlipCard({ card, flipped, isStatic }: CardProps) {
         className={`${styles.face} ${styles.before}`}
         data-variant={card.variant}
         initial={false}
-        animate={isStatic ? undefined : { rotateY: flipped ? 90 : 0 }}
+        animate={isStatic ? undefined : flipped ? turnAway(90) : turnIn}
         transition={flipped ? hide : show}
       >
         <span className={styles.faceTitle}>{card.before.title}</span>
@@ -73,7 +79,7 @@ function FlipCard({ card, flipped, isStatic }: CardProps) {
       <motion.div
         className={`${styles.face} ${styles.after}`}
         initial={false}
-        animate={isStatic ? undefined : { rotateY: flipped ? 0 : -90 }}
+        animate={isStatic ? undefined : flipped ? turnIn : turnAway(-90)}
         transition={flipped ? show : hide}
       >
         <span className={styles.faceTitle}>{card.after.title}</span>
