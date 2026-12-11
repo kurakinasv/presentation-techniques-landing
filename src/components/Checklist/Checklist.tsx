@@ -7,10 +7,10 @@ export function Checklist() {
     <section id={ANCHORS.checklist} className={styles.checklist}>
       <div className={styles.inner}>
         <div className={styles.intro}>
-          <h2 className={styles.title}>Проверьте перед показом</h2>
+          <h2 className={styles.title}>Перед тем как выступать</h2>
           <p className={styles.lead}>
             Десять пунктов&nbsp;— по&nbsp;одному на&nbsp;каждый разбор. Отметьте
-            все, прежде чем выходить к&nbsp;экрану.
+            все перед выступлением.
           </p>
         </div>
         <div className={styles.groups}>
