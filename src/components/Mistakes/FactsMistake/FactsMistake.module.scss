@@ -1,0 +1,159 @@
+@use "../../../styles/mixins" as *;
+
+$point-size: 44px;
+$dot-size: 14px;
+
+.facts {
+  @include pinned(3);
+}
+
+.stage {
+  @include pinned-stage;
+}
+
+.layout {
+  @include container;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px 64px;
+}
+
+.title {
+  @include technique-title;
+  flex: 1 1 320px;
+}
+
+.description {
+  @include technique-description;
+  flex: 1 1 420px;
+  max-width: 560px;
+}
+
+.slide {
+  @include slide;
+  padding: 40px clamp(20px, 5vw, 56px) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.story {
+  padding-top: 32px;
+  border-top: 1px solid var(--color-ink-line);
+}
+
+// On the dark slide the labels take the lighter shades
+.label {
+  font-size: 16px;
+
+  &[data-kind="before"] {
+    color: var(--color-red-400);
+  }
+
+  &[data-kind="after"] {
+    color: var(--color-blue-300);
+  }
+}
+
+.list {
+  padding-left: 22px;
+  columns: 2 260px;
+  column-gap: 48px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-on-ink-secondary);
+
+  li {
+    margin-bottom: 8px;
+    break-inside: avoid;
+  }
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+// Runs between the centers of А and Б
+.line {
+  position: absolute;
+  inset-inline: $point-size * 0.5;
+  top: $point-size * 0.5 - 1px;
+  height: 2px;
+  background: var(--color-blue-300);
+  transform-origin: left;
+}
+
+.point {
+  @include heading;
+  position: relative;
+  flex: none;
+  width: $point-size;
+  height: $point-size;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-blue-300);
+  color: var(--color-ink);
+  font-size: 18px;
+}
+
+.steps {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+// Positioned to paint above the line
+.step {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.dot {
+  width: $dot-size;
+  height: $dot-size;
+  margin-top: ($point-size - $dot-size) * 0.5;
+  border-radius: 50%;
+  background: var(--color-paper);
+}
+
+.stepText {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.step[data-final] {
+  .dot {
+    background: var(--color-blue-300);
+  }
+
+  .stepText {
+    font-weight: 600;
+    color: var(--color-blue-300);
+  }
+}

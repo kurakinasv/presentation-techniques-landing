@@ -4,6 +4,7 @@ import { TextOverloadMistake } from "./TextOverloadMistake/TextOverloadMistake";
 import { SmallTextMistake } from "./SmallTextMistake/SmallTextMistake";
 import { BackgroundMistake } from "./BackgroundMistake/BackgroundMistake";
 import { InconsistencyMistake } from "./InconsistencyMistake/InconsistencyMistake";
+import { FactsMistake } from "./FactsMistake/FactsMistake";
 import styles from "./Mistakes.module.scss";
 
 export function Mistakes() {
@@ -22,6 +23,7 @@ export function Mistakes() {
         <SmallTextMistake />
         <BackgroundMistake />
         <InconsistencyMistake />
+        <FactsMistake />
       </div>
     </section>
   );

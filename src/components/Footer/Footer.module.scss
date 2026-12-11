@@ -1,0 +1,26 @@
+@use "../../styles/mixins" as *;
+
+.footer {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.inner {
+  @include container;
+  padding-block: 32px 48px;
+  border-top: 1px solid var(--color-ink-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 32px;
+  font-size: 17px;
+}
+
+.name {
+  color: var(--color-on-ink-muted);
+}
+
+.link {
+  padding-block: 12px;
+}
