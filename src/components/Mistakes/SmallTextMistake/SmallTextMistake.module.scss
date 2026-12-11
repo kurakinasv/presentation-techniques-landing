@@ -1,0 +1,98 @@
+@use "../../../styles/mixins" as *;
+
+$chart-padding: clamp(20px, 5vw, 64px);
+
+.smallText {
+  @include pinned(2);
+}
+
+.stage {
+  @include pinned-stage;
+}
+
+.layout {
+  @include container;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px 64px;
+}
+
+.chart {
+  position: relative;
+  flex: 3 1 560px;
+  padding: 48px $chart-padding;
+  border: 1px solid var(--color-paper-line);
+  border-radius: var(--radius-slide);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.size {
+  width: 56px;
+  flex: none;
+  text-align: right;
+  font-size: 15px;
+  color: var(--color-text-muted);
+
+  &[data-status="min"] {
+    font-weight: 600;
+    color: var(--color-blue-600);
+  }
+
+  &[data-status="small"] {
+    color: var(--color-red-600);
+  }
+}
+
+.letters {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.24em;
+}
+
+// Positioned by scroll, see SmallTextMistake
+.band {
+  position: absolute;
+  top: 0;
+  left: $chart-padding;
+  right: $chart-padding;
+  border-block: 2px solid var(--color-blue-600);
+  pointer-events: none;
+}
+
+.bandLabel {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--color-blue-600);
+}
+
+.text {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  @include technique-title;
+}
+
+.description {
+  @include technique-description;
+}

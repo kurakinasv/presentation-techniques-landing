@@ -1,0 +1,75 @@
+@use "../../../styles/mixins" as *;
+
+.background {
+  @include pinned(3);
+}
+
+.stage {
+  @include pinned-stage;
+}
+
+.layout {
+  @include container;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px 64px;
+}
+
+.slide {
+  @include slide;
+  position: relative;
+  flex: 2 1 560px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.headline {
+  @include heading;
+  position: relative;
+  padding-inline: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-ink) 65%, transparent);
+}
+
+.event {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.date {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+.text {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  @include technique-title;
+}
+
+.description {
+  @include technique-description;
+}

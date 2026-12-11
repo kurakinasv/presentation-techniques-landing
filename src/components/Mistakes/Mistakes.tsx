@@ -1,6 +1,9 @@
 import { ANCHORS } from "@/lib/anchors";
 import { SectionIntro } from "@/components/SectionIntro/SectionIntro";
 import { TextOverloadMistake } from "./TextOverloadMistake/TextOverloadMistake";
+import { SmallTextMistake } from "./SmallTextMistake/SmallTextMistake";
+import { BackgroundMistake } from "./BackgroundMistake/BackgroundMistake";
+import { InconsistencyMistake } from "./InconsistencyMistake/InconsistencyMistake";
 import styles from "./Mistakes.module.scss";
 
 export function Mistakes() {
@@ -16,6 +19,9 @@ export function Mistakes() {
       {/* Full width: each mistake sets its own container, like the techniques */}
       <div className={styles.list}>
         <TextOverloadMistake />
+        <SmallTextMistake />
+        <BackgroundMistake />
+        <InconsistencyMistake />
       </div>
     </section>
   );
